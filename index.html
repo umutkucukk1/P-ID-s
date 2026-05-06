@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P&ID Sembol Rehberi — İGSAŞ</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0b0f18; --bg2:#111827; --bg3:#1a2236; --bg4:#1f2d45;
+  --border:#1e2d47; --border2:#2a3f5f;
+  --text:#e2e8f0; --text2:#94a3b8; --text3:#4a5a72;
+  --accent:#3b82f6; --accent2:#1d4ed8;
+  --green:#22c55e; --amber:#f59e0b; --red:#ef4444;
+  --teal:#14b8a6; --purple:#a78bfa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Exo 2',sans-serif;font-size:13px;min-height:100vh}
+header{background:var(--bg2);border-bottom:1px solid var(--border);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:32px;height:32px;background:var(--accent);border-radius:6px;display:grid;place-items:center;font-weight:900;font-size:12px;color:#fff;letter-spacing:-1px}
+.logo-title{font-size:13px;font-weight:700;letter-spacing:2px}
+.logo-sub{font-size:10px;color:var(--text3);letter-spacing:1px}
+.search-wrap{position:relative;flex:1;max-width:340px;margin:0 20px}
+.search-wrap input{width:100%;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:8px 12px 8px 34px;border-radius:8px;font-size:12px;font-family:inherit}
+.search-wrap input:focus{outline:none;border-color:var(--accent)}
+.search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:14px}
+.stat-pill{font-size:10px;color:var(--text3);letter-spacing:1px}
+
+/* TABS */
+.tabs{display:flex;gap:0;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 16px;overflow-x:auto}
+.tab{padding:10px 16px;font-size:11px;letter-spacing:1.5px;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;text-transform:uppercase;transition:all 0.15s}
+.tab:hover{color:var(--text2)}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab-indicator{display:inline-block;background:var(--bg4);color:var(--text3);font-size:9px;padding:1px 5px;border-radius:3px;margin-left:5px}
+
+/* GRID */
+.content{padding:16px 20px}
+.section-header{font-size:10px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-bottom:24px}
+
+/* CARD */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px;cursor:pointer;transition:all 0.15s;position:relative;overflow:hidden}
+.card:hover{border-color:var(--accent);background:var(--bg3);transform:translateY(-1px)}
+.card-symbol{display:flex;align-items:center;justify-content:center;height:52px;margin-bottom:10px}
+.code-badge{font-size:22px;font-weight:900;color:var(--accent);letter-spacing:-1px;font-family:'Courier New',monospace}
+.card-name-tr{font-size:12px;font-weight:700;color:var(--text);margin-bottom:2px}
+.card-name-en{font-size:10px;color:var(--text3);margin-bottom:6px}
+.card-desc{font-size:11px;color:var(--text2);line-height:1.5}
+.card-cat{position:absolute;top:8px;right:8px;font-size:9px;padding:2px 6px;border-radius:3px;letter-spacing:0.5px;text-transform:uppercase}
+.cat-olcum{background:#0c1a3a;color:var(--accent)}
+.cat-fonk{background:#1a0a2e;color:var(--purple)}
+.cat-tag{background:#042f2e;color:var(--teal)}
+.cat-valf{background:#1c1400;color:var(--amber)}
+.cat-ekip{background:#052e16;color:var(--green)}
+.cat-hat{background:#1f0707;color:var(--red)}
+.cat-alarm{background:#2d0a0a;color:#fca5a5}
+.card-igsas{margin-top:8px;font-size:10px;color:var(--teal);border-top:1px solid var(--border);padding-top:6px}
+
+/* HIDDEN */
+.hidden{display:none!important}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:200;display:none;align-items:center;justify-content:center;padding:16px}
+.overlay.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;width:100%;max-width:580px;max-height:88vh;overflow-y:auto}
+.modal-hdr{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--border)}
+.modal-code{font-size:28px;font-weight:900;color:var(--accent);font-family:'Courier New',monospace;letter-spacing:-1px}
+.modal-close{background:none;border:none;color:var(--text3);cursor:pointer;font-size:20px;padding:2px 8px;border-radius:4px}
+.modal-close:hover{color:var(--text)}
+.modal-body{padding:20px}
+.modal-symbol{display:flex;justify-content:center;margin-bottom:20px;padding:16px;background:var(--bg3);border-radius:10px;border:1px solid var(--border)}
+.info-row{display:flex;gap:10px;margin-bottom:8px;align-items:flex-start}
+.info-label{font-size:10px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;min-width:90px;padding-top:1px}
+.info-val{font-size:12px;color:var(--text);line-height:1.6;flex:1}
+.info-val.accent{color:var(--accent)}
+.info-val.teal{color:var(--teal)}
+.info-val.amber{color:var(--amber)}
+.divider{height:1px;background:var(--border);margin:12px 0}
+.format-box{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--text2);margin-top:8px;line-height:1.8}
+.format-box b{color:var(--accent)}
+.related-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rel-tag{background:var(--bg4);border:1px solid var(--border2);color:var(--text2);font-size:11px;padding:3px 9px;border-radius:4px;cursor:pointer;font-family:monospace}
+.rel-tag:hover{border-color:var(--accent);color:var(--accent)}
+
+/* TOAST */
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--bg3);border:1px solid var(--accent);color:var(--accent);padding:8px 18px;border-radius:8px;font-size:11px;letter-spacing:1px;z-index:300;opacity:0;transition:all 0.2s}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* EMPTY */
+.no-result{text-align:center;padding:50px;color:var(--text3)}
+
+@media(max-width:600px){
+  .search-wrap{max-width:none;margin:8px 0 0;order:3;width:100%}
+  header{flex-wrap:wrap;gap:6px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-mark">P&I</div>
+    <div>
+      <div class="logo-title">P&ID SEMBOL REHBERİ</div>
+      <div class="logo-sub">ISA 5.1 · İGSAŞ KÖRFEZ</div>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input type="text" id="search" placeholder="Kod veya isim ara... (PT, basınç, valf...)" oninput="filterAll()">
+  </div>
+  <span class="stat-pill" id="stat-pill"></span>
+</header>
+
+<div class="tabs" id="tabs">
+  <div class="tab active" data-tab="hepsi" onclick="setTab('hepsi')">Tümü <span class="tab-indicator" id="ti-hepsi"></span></div>
+  <div class="tab" data-tab="olcum" onclick="setTab('olcum')">Ölçüm Değişkeni <span class="tab-indicator" id="ti-olcum"></span></div>
+  <div class="tab" data-tab="fonk" onclick="setTab('fonk')">Fonksiyon Harfi <span class="tab-indicator" id="ti-fonk"></span></div>
+  <div class="tab" data-tab="tag" onclick="setTab('tag')">Yaygın Taglar <span class="tab-indicator" id="ti-tag"></span></div>
+  <div class="tab" data-tab="alarm" onclick="setTab('alarm')">Alarm & Trip <span class="tab-indicator" id="ti-alarm"></span></div>
+  <div class="tab" data-tab="valf" onclick="setTab('valf')">Valfler <span class="tab-indicator" id="ti-valf"></span></div>
+  <div class="tab" data-tab="ekip" onclick="setTab('ekip')">Ekipman <span class="tab-indicator" id="ti-ekip"></span></div>
+  <div class="tab" data-tab="hat" onclick="setTab('hat')">Hat Tipleri <span class="tab-indicator" id="ti-hat"></span></div>
+</div>
+
+<div class="content">
+  <div id="grid-container"></div>
+  <div class="no-result hidden" id="no-result">Sonuç bulunamadı — farklı bir arama deneyin</div>
+</div>
+
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal">
+    <div class="modal-hdr">
+      <span class="modal-code" id="m-code"></span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="m-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SVG = {
+  bubble: (code, dcs=false) => `<svg viewBox="0 0 70 70" width="60" height="60" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="35" cy="35" r="28" fill="#0c1a3a" stroke="#3b82f6" stroke-width="2"/>
+    ${dcs?'<line x1="7" y1="35" x2="63" y2="35" stroke="#3b82f6" stroke-width="1.5"/>':''}
+    <text x="35" y="${code.length>2?'38':'40'}" text-anchor="middle" fill="#60a5fa" font-size="${code.length>3?'12':code.length>2?'14':'18'}" font-family="Courier New" font-weight="700">${code}</text>
+  </svg>`,
+
+  bubbleSafety: (code) => `<svg viewBox="0 0 70 70" width="60" height="60" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="35" cy="35" r="28" fill="#0c1a3a" stroke="#3b82f6" stroke-width="2"/>
+    <line x1="7" y1="35" x2="63" y2="35" stroke="#3b82f6" stroke-width="1.5"/>
+    <line x1="7" y1="30" x2="63" y2="30" stroke="#3b82f6" stroke-width="1.5"/>
+    <text x="35" y="42" text-anchor="middle" fill="#60a5fa" font-size="14" font-family="Courier New" font-weight="700">${code}</text>
+  </svg>`,
+
+  letter: (code, color='#3b82f6') => `<div style="font-size:26px;font-weight:900;color:${color};font-family:Courier New,monospace;letter-spacing:-1px">${code}</div>`,
+
+  gateValve: () => `<svg viewBox="0 0 90 55" width="90" height="55" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="27" x2="22" y2="27" stroke="#94a3b8" stroke-width="2.5"/>
+    <line x1="68" y1="27" x2="90" y2="27" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="22,8 45,27 22,46" fill="#3b82f6" opacity="0.85"/>
+    <polygon points="68,8 45,27 68,46" fill="#3b82f6" opacity="0.85"/>
+  </svg>`,
+
+  globeValve: () => `<svg viewBox="0 0 90 72" width="90" height="72" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="46" x2="22" y2="46" stroke="#94a3b8" stroke-width="2.5"/>
+    <line x1="68" y1="46" x2="90" y2="46" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="22,27 45,46 22,65" fill="#3b82f6" opacity="0.85"/>
+    <polygon points="68,27 45,46 68,65" fill="#3b82f6" opacity="0.85"/>
+    <circle cx="45" cy="15" r="12" fill="none" stroke="#f59e0b" stroke-width="2"/>
+    <line x1="45" y1="27" x2="45" y2="38" stroke="#f59e0b" stroke-width="1.5"/>
+  </svg>`,
+
+  ballValve: () => `<svg viewBox="0 0 90 55" width="90" height="55" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="27" x2="27" y2="27" stroke="#94a3b8" stroke-width="2.5"/>
+    <line x1="63" y1="27" x2="90" y2="27" stroke="#94a3b8" stroke-width="2.5"/>
+    <circle cx="45" cy="27" r="18" fill="#1e3a5f" stroke="#3b82f6" stroke-width="2"/>
+    <line x1="45" y1="9" x2="45" y2="45" stroke="#3b82f6" stroke-width="2"/>
+    <line x1="27" y1="27" x2="63" y2="27" stroke="#3b82f6" stroke-width="1.5"/>
+    <circle cx="45" cy="5" r="4" fill="#f59e0b"/>
+  </svg>`,
+
+  butterflyValve: () => `<svg viewBox="0 0 90 55" width="90" height="55" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="27" x2="90" y2="27" stroke="#94a3b8" stroke-width="2.5"/>
+    <line x1="45" y1="5" x2="45" y2="50" stroke="#3b82f6" stroke-width="2"/>
+    <path d="M 28 10 Q 45 27 28 44" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+    <path d="M 62 10 Q 45 27 62 44" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
+    <circle cx="45" cy="27" r="4" fill="#3b82f6"/>
+  </svg>`,
+
+  checkValve: () => `<svg viewBox="0 0 90 55" width="90" height="55" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="27" x2="22" y2="27" stroke="#94a3b8" stroke-width="2.5"/>
+    <line x1="62" y1="27" x2="90" y2="27" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="22,8 62,27 22,46" fill="#3b82f6" opacity="0.85"/>
+    <line x1="62" y1="8" x2="62" y2="46" stroke="#3b82f6" stroke-width="3"/>
+    <text x="72" y="20" fill="#22c55e" font-size="10" font-family="Courier New">→</text>
+  </svg>`,
+
+  controlValve: () => `<svg viewBox="0 0 90 75" width="90" height="75" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="52" x2="22" y2="52" stroke="#94a3b8" stroke-width="2.5"/>
+    <line x1="68" y1="52" x2="90" y2="52" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="22,34 68,52 22,70" fill="#3b82f6" opacity="0.85"/>
+    <polygon points="68,34 22,52 68,70" fill="#3b82f6" opacity="0.5"/>
+    <line x1="45" y1="34" x2="45" y2="22" stroke="#22c55e" stroke-width="1.5"/>
+    <circle cx="45" cy="13" r="10" fill="#052e16" stroke="#22c55e" stroke-width="2"/>
+    <text x="45" y="17" text-anchor="middle" fill="#22c55e" font-size="9" font-family="Courier New">A</text>
+  </svg>`,
+
+  prv: () => `<svg viewBox="0 0 90 75" width="90" height="75" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="50" x2="36" y2="50" stroke="#94a3b8" stroke-width="2.5"/>
+    <line x1="54" y1="50" x2="90" y2="50" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="22,50 45,20 68,50" fill="#ef4444" opacity="0.8"/>
+    <line x1="45" y1="20" x2="45" y2="8" stroke="#ef4444" stroke-width="2"/>
+    <line x1="36" y1="8" x2="54" y2="8" stroke="#ef4444" stroke-width="2"/>
+    <line x1="40" y1="50" x2="50" y2="50" stroke="#94a3b8" stroke-width="2.5"/>
+  </svg>`,
+
+  movValve: () => `<svg viewBox="0 0 90 72" width="90" height="72" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="46" x2="22" y2="46" stroke="#94a3b8" stroke-width="2.5"/>
+    <line x1="68" y1="46" x2="90" y2="46" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="22,27 45,46 22,65" fill="#3b82f6" opacity="0.85"/>
+    <polygon points="68,27 45,46 68,65" fill="#3b82f6" opacity="0.85"/>
+    <rect x="33" y="6" width="24" height="18" rx="3" fill="#1e3a5f" stroke="#a78bfa" stroke-width="2"/>
+    <line x1="45" y1="24" x2="45" y2="35" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="45" y="19" text-anchor="middle" fill="#a78bfa" font-size="9" font-family="Courier New">M</text>
+  </svg>`,
+
+  pump: () => `<svg viewBox="0 0 90 80" width="90" height="80" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="45" cy="45" r="28" fill="#0a1628" stroke="#3b82f6" stroke-width="2"/>
+    <line x1="0" y1="45" x2="17" y2="45" stroke="#94a3b8" stroke-width="2.5"/>
+    <line x1="45" y1="17" x2="45" y2="0" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="17,35 45,45 17,55" fill="#3b82f6" opacity="0.9"/>
+    <text x="56" y="38" fill="#60a5fa" font-size="9" font-family="Courier New">P</text>
+    <text x="46" y="66" fill="#94a3b8" font-size="8" font-family="Courier New">centrifugal</text>
+  </svg>`,
+
+  compressor: () => `<svg viewBox="0 0 90 80" width="90" height="80" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="45" cy="45" r="28" fill="#0a1628" stroke="#22c55e" stroke-width="2"/>
+    <line x1="0" y1="45" x2="17" y2="45" stroke="#94a3b8" stroke-width="2.5"/>
+    <line x1="73" y1="45" x2="90" y2="45" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="17,32 45,45 17,58" fill="#22c55e" opacity="0.8"/>
+    <polygon points="73,32 45,45 73,58" fill="#22c55e" opacity="0.4"/>
+    <text x="45" y="68" text-anchor="middle" fill="#94a3b8" font-size="8" font-family="Courier New">kompresör</text>
+  </svg>`,
+
+  heatEx: () => `<svg viewBox="0 0 90 70" width="90" height="70" xmlns="http://www.w3.org/2000/svg">
+    <rect x="15" y="10" width="60" height="50" rx="4" fill="#0c1a3a" stroke="#3b82f6" stroke-width="2"/>
+    <line x1="0" y1="22" x2="15" y2="22" stroke="#ef4444" stroke-width="2.5"/>
+    <line x1="75" y1="22" x2="90" y2="22" stroke="#ef4444" stroke-width="2.5"/>
+    <line x1="0" y1="48" x2="15" y2="48" stroke="#3b82f6" stroke-width="2.5"/>
+    <line x1="75" y1="48" x2="90" y2="48" stroke="#3b82f6" stroke-width="2.5"/>
+    <path d="M25 22 Q35 30 25 38 Q35 46 25 54" fill="none" stroke="#ef4444" stroke-width="1.5" opacity="0.7"/>
+    <path d="M40 22 Q50 30 40 38 Q50 46 40 54" fill="none" stroke="#ef4444" stroke-width="1.5" opacity="0.7"/>
+    <path d="M55 22 Q65 30 55 38 Q65 46 55 54" fill="none" stroke="#ef4444" stroke-width="1.5" opacity="0.7"/>
+  </svg>`,
+
+  vessel: () => `<svg viewBox="0 0 60 90" width="60" height="90" xmlns="http://www.w3.org/2000/svg">
+    <rect x="10" y="15" width="40" height="55" fill="#0c1a3a" stroke="#3b82f6" stroke-width="2"/>
+    <ellipse cx="30" cy="15" rx="20" ry="8" fill="#0a1628" stroke="#3b82f6" stroke-width="2"/>
+    <ellipse cx="30" cy="70" rx="20" ry="8" fill="#0a1628" stroke="#3b82f6" stroke-width="2"/>
+    <line x1="30" y1="0" x2="30" y2="7" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="50" y1="40" x2="60" y2="40" stroke="#94a3b8" stroke-width="2"/>
+  </svg>`,
+
+  tank: () => `<svg viewBox="0 0 80 70" width="80" height="70" xmlns="http://www.w3.org/2000/svg">
+    <rect x="10" y="20" width="60" height="40" fill="#0c1a3a" stroke="#3b82f6" stroke-width="2"/>
+    <ellipse cx="40" cy="20" rx="30" ry="10" fill="#0a1628" stroke="#3b82f6" stroke-width="2"/>
+    <line x1="0" y1="48" x2="10" y2="48" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="70" y1="48" x2="80" y2="48" stroke="#94a3b8" stroke-width="2"/>
+    <line x1="40" y1="0" x2="40" y2="10" stroke="#94a3b8" stroke-width="2"/>
+  </svg>`,
+
+  fan: () => `<svg viewBox="0 0 80 80" width="80" height="80" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="40" cy="40" r="28" fill="#0c1a3a" stroke="#14b8a6" stroke-width="2"/>
+    <path d="M 40 12 Q 52 26 40 40" fill="#14b8a6" opacity="0.7"/>
+    <path d="M 68 40 Q 54 52 40 40" fill="#14b8a6" opacity="0.7"/>
+    <path d="M 40 68 Q 28 54 40 40" fill="#14b8a6" opacity="0.7"/>
+    <path d="M 12 40 Q 26 28 40 40" fill="#14b8a6" opacity="0.7"/>
+    <circle cx="40" cy="40" r="6" fill="#14b8a6"/>
+    <line x1="40" y1="0" x2="40" y2="12" stroke="#94a3b8" stroke-width="2"/>
+  </svg>`,
+
+  filter: () => `<svg viewBox="0 0 80 60" width="80" height="60" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="30" x2="15" y2="30" stroke="#94a3b8" stroke-width="2.5"/>
+    <line x1="65" y1="30" x2="80" y2="30" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="15,8 65,8 65,52 15,52" fill="none" stroke="#a78bfa" stroke-width="2"/>
+    <line x1="15" y1="8" x2="65" y2="52" stroke="#a78bfa" stroke-width="2"/>
+    <line x1="27" y1="8" x2="65" y2="38" stroke="#a78bfa" stroke-width="1" opacity="0.5"/>
+    <line x1="15" y1="22" x2="53" y2="52" stroke="#a78bfa" stroke-width="1" opacity="0.5"/>
+  </svg>`,
+
+  processLine: () => `<svg viewBox="0 0 160 30" width="160" height="30" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="15" x2="160" y2="15" stroke="#94a3b8" stroke-width="3"/>
+  </svg>`,
+
+  signalLine: () => `<svg viewBox="0 0 160 30" width="160" height="30" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="15" x2="160" y2="15" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="8,4"/>
+  </svg>`,
+
+  pneumaticLine: () => `<svg viewBox="0 0 160 30" width="160" height="30" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="15" x2="160" y2="15" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="2,4"/>
+  </svg>`,
+
+  electricLine: () => `<svg viewBox="0 0 160 30" width="160" height="30" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="15" x2="160" y2="15" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="16,4,2,4"/>
+  </svg>`,
+
+  capillaryLine: () => `<svg viewBox="0 0 160 30" width="160" height="30" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="15" x2="160" y2="15" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="2,2"/>
+  </svg>`,
+
+  needleValve: () => `<svg viewBox="0 0 90 70" width="90" height="70" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="42" x2="22" y2="42" stroke="#94a3b8" stroke-width="2.5"/>
+    <line x1="68" y1="42" x2="90" y2="42" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="22,24 45,42 22,60" fill="#3b82f6" opacity="0.85"/>
+    <polygon points="68,24 45,42 68,60" fill="#3b82f6" opacity="0.85"/>
+    <line x1="45" y1="24" x2="45" y2="10" stroke="#f59e0b" stroke-width="2"/>
+    <polygon points="39,10 51,10 45,22" fill="#f59e0b" opacity="0.9"/>
+  </svg>`,
+
+  diaphragmValve: () => `<svg viewBox="0 0 90 76" width="90" height="76" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="50" x2="22" y2="50" stroke="#94a3b8" stroke-width="2.5"/>
+    <line x1="68" y1="50" x2="90" y2="50" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="22,32 45,50 22,68" fill="#3b82f6" opacity="0.85"/>
+    <polygon points="68,32 45,50 68,68" fill="#3b82f6" opacity="0.85"/>
+    <line x1="45" y1="32" x2="45" y2="22" stroke="#14b8a6" stroke-width="1.5"/>
+    <rect x="27" y="5" width="36" height="17" rx="2" fill="#042f2e" stroke="#14b8a6" stroke-width="2"/>
+    <path d="M27 13 Q45 7 63 13" fill="none" stroke="#14b8a6" stroke-width="1.5"/>
+  </svg>`,
+
+  angleValve: () => `<svg viewBox="0 0 75 78" width="75" height="78" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="28" x2="24" y2="28" stroke="#94a3b8" stroke-width="2.5"/>
+    <line x1="48" y1="52" x2="48" y2="78" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="24,10 48,28 24,46" fill="#3b82f6" opacity="0.85"/>
+    <line x1="48" y1="28" x2="48" y2="52" stroke="#94a3b8" stroke-width="2"/>
+    <polygon points="30,52 48,28 66,52" fill="#3b82f6" opacity="0.85"/>
+  </svg>`,
+
+  threeWayValve: () => `<svg viewBox="0 0 90 75" width="90" height="75" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="38" x2="22" y2="38" stroke="#94a3b8" stroke-width="2.5"/>
+    <line x1="68" y1="38" x2="90" y2="38" stroke="#94a3b8" stroke-width="2.5"/>
+    <line x1="45" y1="38" x2="45" y2="75" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="22,20 45,38 22,56" fill="#3b82f6" opacity="0.85"/>
+    <polygon points="68,20 45,38 68,56" fill="#3b82f6" opacity="0.85"/>
+    <polygon points="30,38 60,38 45,60" fill="#14b8a6" opacity="0.75"/>
+    <circle cx="45" cy="6" r="7" fill="none" stroke="#f59e0b" stroke-width="2"/>
+    <line x1="45" y1="13" x2="45" y2="20" stroke="#f59e0b" stroke-width="1.5"/>
+  </svg>`,
+
+  floatValve: () => `<svg viewBox="0 0 110 72" width="110" height="72" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="46" x2="22" y2="46" stroke="#94a3b8" stroke-width="2.5"/>
+    <line x1="68" y1="46" x2="83" y2="46" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="22,27 45,46 22,65" fill="#3b82f6" opacity="0.85"/>
+    <polygon points="68,27 45,46 68,65" fill="#3b82f6" opacity="0.85"/>
+    <line x1="45" y1="27" x2="45" y2="13" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="45" y1="13" x2="96" y2="13" stroke="#94a3b8" stroke-width="1.5"/>
+    <circle cx="105" cy="13" r="9" fill="#1e3a5f" stroke="#3b82f6" stroke-width="2"/>
+  </svg>`,
+
+  plugValve: () => `<svg viewBox="0 0 90 55" width="90" height="55" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="27" x2="24" y2="27" stroke="#94a3b8" stroke-width="2.5"/>
+    <line x1="66" y1="27" x2="90" y2="27" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="45,10 66,27 45,44 24,27" fill="#1e3a5f" stroke="#3b82f6" stroke-width="2"/>
+    <circle cx="45" cy="4" r="4" fill="#f59e0b"/>
+    <line x1="45" y1="8" x2="45" y2="10" stroke="#f59e0b" stroke-width="1.5"/>
+  </svg>`,
+
+  manualIsolation: () => `<svg viewBox="0 0 90 52" width="90" height="52" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="36" x2="90" y2="36" stroke="#94a3b8" stroke-width="2.5"/>
+    <line x1="45" y1="14" x2="45" y2="36" stroke="#3b82f6" stroke-width="2.5"/>
+    <line x1="26" y1="14" x2="64" y2="14" stroke="#3b82f6" stroke-width="3"/>
+  </svg>`,
+
+  reducingValve: () => `<svg viewBox="0 0 90 58" width="90" height="58" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="30" x2="22" y2="30" stroke="#94a3b8" stroke-width="3"/>
+    <line x1="68" y1="30" x2="90" y2="30" stroke="#94a3b8" stroke-width="1.5"/>
+    <polygon points="22,10 45,30 22,50" fill="#3b82f6" opacity="0.85"/>
+    <polygon points="68,14 45,30 68,46" fill="#3b82f6" opacity="0.5"/>
+    <line x1="45" y1="18" x2="45" y2="8" stroke="#22c55e" stroke-width="1.5"/>
+    <line x1="38" y1="8" x2="52" y2="8" stroke="#22c55e" stroke-width="2"/>
+    <text x="4" y="54" fill="#94a3b8" font-size="8" font-family="Courier New">P1&gt;P2</text>
+  </svg>`,
+
+  springReliefValve: () => `<svg viewBox="0 0 90 80" width="90" height="80" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="56" x2="32" y2="56" stroke="#94a3b8" stroke-width="2.5"/>
+    <line x1="58" y1="56" x2="90" y2="56" stroke="#94a3b8" stroke-width="2.5"/>
+    <polygon points="18,56 45,24 72,56" fill="#ef4444" opacity="0.8"/>
+    <line x1="45" y1="24" x2="45" y2="4" stroke="#ef4444" stroke-width="2"/>
+    <path d="M39,22 L51,18 L39,14 L51,10 L39,6" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+    <line x1="45" y1="56" x2="45" y2="76" stroke="#ef4444" stroke-width="2"/>
+    <line x1="36" y1="76" x2="54" y2="76" stroke="#ef4444" stroke-width="2"/>
+  </svg>`,
+};
+
+const DATA = [
+  // ─── ÖLÇÜM DEĞİŞKENLERİ ───
+  {id:'P', cat:'olcum', nametr:'Basınç', nameen:'Pressure', desc:'Hat veya ekipman içindeki basınç ölçümü. Bar, kPa, psi cinsinden ifade edilir.', format:'PT (transmitter), PIC (kontrolör), PAH (alarm)', igsas:'Amonyak ve nitrik asit hatlarında en kritik ölçüm değişkeni. Üre reaktörü basıncı sabit tutulmalı.', related:['PT','PIC','PAH','PAHH','PSH','PSV','PRV'], svgFn:'bubble_P'},
+  {id:'T', cat:'olcum', nametr:'Sıcaklık', nameen:'Temperature', desc:'Proses akımı veya ekipmanın sıcaklık ölçümü. °C veya K cinsinden.', format:'TT (transmitter), TIC (kontrolör), TAH (alarm)', igsas:'Granülatörde amonyum nitrat sıcaklığı kritik. Yüksek sıcaklık termal bozunmaya yol açabilir.', related:['TT','TIC','TAH','TAHH','TSH'], svgFn:'bubble_T'},
+  {id:'F', cat:'olcum', nametr:'Akış / Debi', nameen:'Flow', desc:'Hacimsel veya kütlesel debi ölçümü. m³/h, kg/h, Nm³/h cinsinden.', format:'FT (transmitter), FIC (kontrolör), FAL (düşük alarm)', igsas:'Amonyak besleme debisi, buhar akışı, soğutma suyu. No Flow senaryosu kritik HAZOP devyasyonu.', related:['FT','FIC','FAL','FAH','FSL','FCV'], svgFn:'bubble_F'},
+  {id:'L', cat:'olcum', nametr:'Seviye', nameen:'Level', desc:'Tank, kolon veya separatördeki sıvı/katı seviyesi. %, m veya mm cinsinden.', format:'LT (transmitter), LIC (kontrolör), LAH (alarm)', igsas:'Amonyak tankları T-101, üre çözeltisi tankları, separatörlerde kritik.', related:['LT','LIC','LAH','LAHH','LAL','LALL','LSH'], svgFn:'bubble_L'},
+  {id:'A', cat:'olcum', nametr:'Analiz / Kompozisyon', nameen:'Analysis', desc:'Gaz veya sıvı kompozisyonu ölçümü. pH, konsantrasyon, saflık vb.', format:'AT (transmitter), AIC (kontrolör), AAH (alarm)', igsas:'NOₓ emisyon analizörü, amonyak konsantrasyon ölçümü, atık su pH kontrolü.', related:['AT','AIC','AAH','AAL'], svgFn:'bubble_A'},
+  {id:'S', cat:'olcum', nametr:'Hız / Frekans', nameen:'Speed / Frequency', desc:'Döner ekipman (pompa, kompresör, fan) şaft hızı. RPM veya Hz cinsinden.', format:'ST (transmitter), SAH (alarm), SSL (düşük alarm)', igsas:'Amonyak kompresörü hız izleme, Türbin-jeneratör hız kontrolü.', related:['ST','SAH','SAL','SSH','SSL'], svgFn:'bubble_S'},
+  {id:'V', cat:'olcum', nametr:'Titreşim', nameen:'Vibration', desc:'Döner ekipman titreşim ölçümü. mm/s veya g cinsinden. ISO 10816 limitleri esas alınır.', format:'VT (transmitter), VAH (alarm), VAHH (trip)', igsas:'VibXpert II ile ölçtüğün değerlerin P&ID karşılığı budur. Pompa ve fan titreşim izleme noktaları.', related:['VT','VAH','VAHH','VSH'], svgFn:'bubble_V'},
+  {id:'W', cat:'olcum', nametr:'Ağırlık / Güç', nameen:'Weight / Power', desc:'Kütlesel ölçüm veya motor güç tüketimi izleme.', format:'WT (transmitter), WIC (kontrolör)', igsas:'Granülatör bant tartısı, motor yükü izleme.', related:['WT','WIC','WAH'], svgFn:'bubble_W'},
+  {id:'D', cat:'olcum', nametr:'Yoğunluk', nameen:'Density', desc:'Sıvı veya gazın yoğunluğu. kg/m³ cinsinden.', format:'DT (transmitter), DIC (kontrolör)', igsas:'Üre çözeltisi konsantrasyon kontrolünde dolaylı ölçüm olarak kullanılır.', related:['DT','DIC'], svgFn:'bubble_D'},
+  {id:'Z', cat:'olcum', nametr:'Konum / Pozisyon', nameen:'Position', desc:'Valf açıklığı, şaft pozisyonu veya ekipman konumu. % veya mm cinsinden.', format:'ZT (transmitter), ZI (gösterge)', igsas:'ESD valflerinin açık/kapalı pozisyon geri bildirimi. Kontrol valflerinin açıklık yüzdesi.', related:['ZT','ZI','ZSH','ZSL'], svgFn:'bubble_Z'},
+
+  // ─── FONKSİYON HARFLERİ ───
+  {id:'T (fonk)', cat:'fonk', nametr:'Transmitter — Transmiter', nameen:'Transmitter', desc:'Sahadan ölçüm sinyalini (genellikle 4–20 mA veya dijital) kontrol odasına veya DCS\'e ileten cihaz.', format:'İlk harf + T = transmitter. PT: basınç transmitteri, TT: sıcaklık transmitteri', igsas:'Her kritik ölçüm noktasında bulunur. Sinyali DCS\'e gönderir, DCS alarm/kontrol kararı verir.', related:['PT','TT','FT','LT','AT','VT'], svgFn:'bubble_T2'},
+  {id:'I (fonk)', cat:'fonk', nametr:'Indicator — Gösterge', nameen:'Indicator', desc:'Ölçüm değerini anlık olarak gösteren cihaz. Yerel gösterge (saha) veya panel göstergesi olabilir.', format:'PI: basınç göstergesi (manometre), TI: sıcaklık göstergesi (termometre)', igsas:'Sahada bulunan analog veya dijital göstergeler. Operatörün anlık kontrol noktaları.', related:['PI','TI','FI','LI'], svgFn:'bubble_I'},
+  {id:'C (fonk)', cat:'fonk', nametr:'Controller — Kontrolör', nameen:'Controller', desc:'Ölçüm değerini set point ile karşılaştırarak kontrol elemanını (valf vb.) otomatik ayarlayan sistem.', format:'PIC: basınç göstergeli kontrolör, TIC: sıcaklık kontrolörü', igsas:'DCS içinde yazılım bloğu olarak veya bağımsız kontrolör olarak bulunur.', related:['PIC','TIC','FIC','LIC'], svgFn:'bubble_C'},
+  {id:'A (fonk)', cat:'fonk', nametr:'Alarm', nameen:'Alarm', desc:'Proses değeri belirli bir sınırı aştığında operatörü uyaran sinyal. Ses ve/veya ışık ile ihbar.', format:'PAH: yüksek basınç alarmı, TAL: düşük sıcaklık alarmı', igsas:'DCS ekranında renk değişimi + sesli uyarı. Operatörün müdahale başlatması beklenir.', related:['PAH','TAH','FAL','LAH','PAHH'], svgFn:'bubble_A2'},
+  {id:'S (fonk)', cat:'fonk', nametr:'Switch — Şalter', nameen:'Switch', desc:'Ayarlanmış set pointe ulaşıldığında devre açan veya kapayan cihaz. Transmitterden farklı olarak sadece açık/kapalı sinyal verir.', format:'PSH: yüksek basınç şalteri, TSL: düşük sıcaklık şalteri', igsas:'ESD sistemlerinde tetikleyici eleman olarak kullanılır. Transmitterden bağımsız yedek güvenlik katmanı.', related:['PSH','PSL','TSH','TSL','FSL','LSH'], svgFn:'bubble_S2'},
+  {id:'V (fonk)', cat:'fonk', nametr:'Valve — Kontrol Valfi', nameen:'Control Valve / Final Element', desc:'Kontrolörden gelen sinyal ile açıklığını ayarlayan son kontrol elemanı.', format:'FCV: akış kontrol valfi, PCV: basınç kontrol valfi, TCV: sıcaklık kontrol valfi', igsas:'Pnömatik veya elektrik aktüatörlü. Hava kesilmesinde fail-open veya fail-close pozisyon önemli.', related:['FCV','PCV','TCV','LCV','HCV'], svgFn:'bubble_V2'},
+  {id:'E (fonk)', cat:'fonk', nametr:'Element — Sensör Elemanı', nameen:'Sensing Element', desc:'Doğrudan prosese temas eden ölçüm elemanı. Transmittere sinyal gönderir.', format:'TE: termokupl/RTD (sıcaklık elemanı), FE: akış elemanı (orifis plak)', igsas:'Termokupl hasar gördüğünde TT sinyal vermez. Saha bakım için kritik ayırt edici bilgi.', related:['TE','FE','PE','LE'], svgFn:'bubble_E'},
+  {id:'R (fonk)', cat:'fonk', nametr:'Recorder — Kaydedici', nameen:'Recorder', desc:'Ölçüm değerini zaman ekseninde kaydeden sistem. Artık çoğunlukla DCS trend kaydı.', format:'TR: sıcaklık kaydedici, PR: basınç kaydedici', igsas:'Kaza araştırmalarında DCS trend verileri kritik kanıt. BEKRA raporları için gerekli.', related:['PR','TR','FR','LR'], svgFn:'bubble_R'},
+
+  // ─── YAYGIN TAGLAR ───
+  {id:'PT', cat:'tag', nametr:'Basınç Transmitteri', nameen:'Pressure Transmitter', desc:'Hat veya ekipmandaki basıncı ölçerek 4–20 mA veya dijital sinyal üretir. DCS\'e iletir.', format:'PT-101 → Loop 101 numaralı basınç transmitteri', igsas:'Amonyak besleme hattı PT, Üre reaktörü çıkış PT. Kalibrasyonu yıllık yapılmalı.', related:['PIC','PAH','PAHH','PSH','PSV'], svgFn:'bubble_PT'},
+  {id:'TT', cat:'tag', nametr:'Sıcaklık Transmitteri', nameen:'Temperature Transmitter', desc:'Termokupl veya RTD\'den gelen sinyali standart çıkışa dönüştürür ve DCS\'e iletir.', format:'TT-201 → Loop 201 numaralı sıcaklık transmitteri', igsas:'Reaktör, ısı değiştirici, kolon sıcaklık izleme. TE ile birlikte çift eleman kullanımı yaygın.', related:['TIC','TAH','TAHH','TSH'], svgFn:'bubble_TT'},
+  {id:'FT', cat:'tag', nametr:'Akış Transmitteri', nameen:'Flow Transmitter', desc:'Orifis, vortex, manyetik, ultrasonik vb. ölçüm prensipleriyle debi ölçer.', format:'FT-301 → Loop 301 numaralı akış transmitteri', igsas:'Amonyak besleme debisi, buhar tüketim ölçümü, soğutma suyu izleme.', related:['FIC','FAL','FAH','FCV','FSL'], svgFn:'bubble_FT'},
+  {id:'LT', cat:'tag', nametr:'Seviye Transmitteri', nameen:'Level Transmitter', desc:'Diferansiyel basınç, radar, ultrasonik veya şamandıra prensipleriyle seviye ölçer.', format:'LT-401 → Loop 401 numaralı seviye transmitteri', igsas:'Amonyak depo tankları, separatörler, üre tankları.', related:['LIC','LAH','LAHH','LAL','LALL','LSH'], svgFn:'bubble_LT'},
+  {id:'PIC', cat:'tag', nametr:'Basınç Göstergeli Kontrolör', nameen:'Pressure Indicating Controller', desc:'DCS içinde basınç ölçümünü görüntüleyen ve set point doğrultusunda PCV\'yi ayarlayan blok.', format:'PIC → PT (ölçüm) → PIC (karar) → PCV (eylem)', igsas:'Reaktör basıncı, kompresör çıkış basıncı PIC ile sabit tutulur.', related:['PT','PCV','PSH','PAH'], svgFn:'bubble_PIC'},
+  {id:'FIC', cat:'tag', nametr:'Akış Göstergeli Kontrolör', nameen:'Flow Indicating Controller', desc:'Debi ölçümünü görüntüler ve FCV açıklığını ayarlar. Oran kontrolü sık kullanılır.', format:'FIC → FT (ölçüm) → FIC (karar) → FCV (eylem)', igsas:'Amonyak-hava oran kontrolü, buhar besleme kontrolü kritik.', related:['FT','FCV','FAL','FAH'], svgFn:'bubble_FIC'},
+  {id:'FCV', cat:'tag', nametr:'Akış Kontrol Valfi', nameen:'Flow Control Valve', desc:'FIC\'den gelen sinyal doğrultusunda açıklığını ayarlayan pnömatik veya elektrik aktüatörlü valf.', format:'FCV-301 → Loop 301\'in son kontrol elemanı', igsas:'Fail-close (hava kesilince kapanır) veya fail-open tasarımı — amonyak hatlarında genellikle fail-close.', related:['FIC','FT','HCV'], svgFn:'controlValve'},
+  {id:'MOV', cat:'tag', nametr:'Motor Tahrikli Valf', nameen:'Motor Operated Valve', desc:'Elektrik motoru ile açılan ve kapanan izolasyon valfi. DCS veya yerel kumandadan çalıştırılır.', format:'MOV-101 → Motor tahrikli 101 numaralı valf', igsas:'ESD mantığında otomatik kapatma için kullanılır. Açık/kapalı geri bildirimi ZSH/ZSL ile izlenir.', related:['ZSH','ZSL','ESD','SOV'], svgFn:'movValve'},
+  {id:'SOV', cat:'tag', nametr:'Solenoid Valf', nameen:'Solenoid Valve', desc:'Elektrik sinyali ile açılan/kapanan hızlı tepkili valf. Genellikle pnömatik aktüatör pilotu olarak kullanılır.', format:'SOV-101 → ESD veya SIS sisteminde hızlı kesme', igsas:'ESD trip sinyali SOV\'a gider, SOV pnömatik aktüatörün havasını keser, valf kapanır.', related:['MOV','ESD','PSH','TSH'], svgFn:'bubble_SOV'},
+  {id:'PSV', cat:'tag', nametr:'Basınç Güvenlik Valfi', nameen:'Pressure Safety Valve', desc:'Yay yüklü, ayarlanan basınçta otomatik açılarak ekipmanı aşırı basınçtan koruyan pasif güvenlik cihazı. ISA 5.1\'de PRV olarak da geçer.', format:'PSV-101 → 101 numaralı basınç güvenlik valfi. Set basıncı nameplate\'e yazılır.', igsas:'Reaktörler, basınçlı kaplar, boru hatları. BEKRA kapsamında periyodik test zorunlu. Test kaydı tutulmalı.', related:['PRV','PAH','PAHH','PSH','RD'], svgFn:'prv'},
+  {id:'ESD', cat:'tag', nametr:'Acil Kapatma Sistemi', nameen:'Emergency Shutdown System', desc:'Kritik proses değerleri tehlikeli sınırları aştığında prosesi otomatik ve hızlı kapatan SIS (güvenlik enstrüman sistemi) aksiyonu.', format:'ESD → trip sinyali → SOV → aktüatör → valf kapanır', igsas:'PAHH veya TAHH gibi çok yüksek alarmlar ESD\'yi tetikler. Bypass yapıldığında MOC prosedürü şart.', related:['PAHH','TAHH','SOV','MOV','SIS'], svgFn:'bubble_ESD'},
+
+  // ─── ALARM & TRİP ───
+  {id:'PAH', cat:'alarm', nametr:'Yüksek Basınç Alarmı', nameen:'Pressure Alarm High', desc:'Basınç belirli bir set değerini aştığında DCS\'te alarm üretir. Operatör müdahalesi beklenir.', format:'PAH → uyarı seviyesi. Operatörün ölçeği değerlendirip aksiyon alması beklenir.', igsas:'Amonyak kompresörü çıkış basıncı PAH, Üre reaktörü PAH. Operatör kontrol eder.', related:['PAHH','PSH','PIC','PT'], svgFn:'alarm_PAH'},
+  {id:'PAHH', cat:'alarm', nametr:'Çok Yüksek Basınç Alarmı — ESD Tetikleyici', nameen:'Pressure Alarm High High', desc:'Basınç tehlikeli sınırı aştığında otomatik ESD devreye girer. İnsan müdahalesi beklenmez, sistem kendisi kapanır.', format:'PAHH → ESD trip → proses otomatik kapatılır. Yeniden başlatma prosedürü gerekir.', igsas:'En kritik güvenlik sinyallerinden biri. PAHH bypass yapıldığında MOC ve ikinci onay şart.', related:['PAH','PSH','ESD','PSV','LALL'], svgFn:'alarm_PAHH'},
+  {id:'FAL', cat:'alarm', nametr:'Düşük Akış Alarmı', nameen:'Flow Alarm Low', desc:'Debi belirli seviyenin altına düştüğünde alarm. Pompa arızası, valf kapanması, hat tıkanması belirtisi olabilir.', format:'FAL → uyarı. FALL → çok düşük, ESD tetikleyebilir.', igsas:'Amonyak besleme hattı FAL kritik. No Flow senaryosu reaktör güvenliğini etkiler.', related:['FALL','FSL','FIC','FT'], svgFn:'alarm_FAL'},
+  {id:'FALL', cat:'alarm', nametr:'Çok Düşük Akış — Trip', nameen:'Flow Alarm Low Low', desc:'Debinin tamamen kesilmesi veya çok düşük seviyeye düşmesi. ESD tetikleyebilir.', format:'FALL → otomatik kapatma veya yedek ekipman devreye alma', igsas:'Pompa koruması için minimum akış şartı FALL ile izlenir.', related:['FAL','FSL','ESD'], svgFn:'alarm_FALL'},
+  {id:'TAH', cat:'alarm', nametr:'Yüksek Sıcaklık Alarmı', nameen:'Temperature Alarm High', desc:'Sıcaklık set değerini aştığında operatörü uyarır.', format:'TAH → uyarı. TAHH → otomatik trip.', igsas:'Granülatörde amonyum nitrat TAH kritik. Termal bozunma başlamadan önce müdahale şart.', related:['TAHH','TSH','TIC','TT'], svgFn:'alarm_TAH'},
+  {id:'TAHH', cat:'alarm', nametr:'Çok Yüksek Sıcaklık — ESD', nameen:'Temperature Alarm High High', desc:'Sıcaklık tehlikeli sınırı aştığında otomatik kapatma. Ekipman hasarı veya yangın/patlama riski önlenir.', format:'TAHH → ESD trip → buhar kapatma, soğutma devreye', igsas:'Amonyum nitrat TAHH özellikle kritik — 230°C üzeri termal runaway riski.', related:['TAH','TSH','ESD','PAHH'], svgFn:'alarm_TAHH'},
+  {id:'LAH', cat:'alarm', nametr:'Yüksek Seviye Alarmı', nameen:'Level Alarm High', desc:'Tank veya kapsa seviyesi yüksek set değerini aştığında alarm.', format:'LAH → uyarı. LAHH → otomatik kapatma.', igsas:'Amonyak tankları, separatörler. Taşma ve aşırı dolmaya karşı koruma.', related:['LAHH','LSH','LIC','LT'], svgFn:'alarm_LAH'},
+  {id:'LAHH', cat:'alarm', nametr:'Çok Yüksek Seviye — Trip', nameen:'Level Alarm High High', desc:'Seviye tehlikeli üst sınırı aştığında otomatik kesme veya kapatma.', format:'LAHH → besleme pompası durdurma veya çıkış valfi açma', igsas:'Amonyak depo LAHH — besleme hattı otomatik kapanır. Taşma = büyük amonyak salımı riski.', related:['LAH','LSH','ESD'], svgFn:'alarm_LAHH'},
+  {id:'PSH', cat:'alarm', nametr:'Yüksek Basınç Şalteri', nameen:'Pressure Switch High', desc:'Ayarlanmış basınç değerinde mekanik veya elektrik devre değişikliği yapan cihaz. Transmitterden bağımsız güvenlik katmanı.', format:'PSH → direkt devre açar/kapar. Sürekli sinyal vermez, sadece trip seviyesinde.', igsas:'Transmitter arızasına karşı bağımsız güvenlik katmanı. SIL hesabında ayrı cihaz sayılır.', related:['PAH','PAHH','PSV','ESD'], svgFn:'alarm_PSH'},
+
+  // ─── VALF SEMBOLLERİ ───
+  {id:'Sürgülü Valf', cat:'valf', nametr:'Sürgülü Valf', nameen:'Gate Valve', desc:'Tam açık veya tam kapalı kullanım için tasarlanmış izolasyon valfi. Kısma için uygun değil — disk aşınır. İzolasyon noktası olarak P&ID\'de yaygın.', format:'Normalde NO (normally open) veya NC (normally closed) notasyonu ile gösterilir.', igsas:'LOTO çalışmalarında kullanılan temel izolasyon noktası. Bakım sırasında kesinlikle double-block & bleed uygulanmalı.', related:['BV','GV','MOV'], svgFn:'gateValve'},
+  {id:'Glob Valf', cat:'valf', nametr:'Glob Valf', nameen:'Globe Valve', desc:'Kısmaya uygun izolasyon valfi. Yüksek basınç kaybı oluşturur ama iyi kontrol sağlar. Elle kumandalı versiyon yaygın.', format:'Manuel valf olarak P&ID\'de gösterilir. Aktüatörlü versiyonu kontrol valfidir.', igsas:'Buhar ve sıcak su hatlarında kısma noktası olarak sıkça kullanılır.', related:['gateValve','controlValve','butterfly'], svgFn:'globeValve'},
+  {id:'Küresel Valf', cat:'valf', nametr:'Küresel Valf (Ball)', nameen:'Ball Valve', desc:'Küre içindeki delikle akışı kontrol eden valf. Çeyrek tur ile tam açık/kapalı. Hızlı operasyon, düşük basınç kaybı.', format:'Manuel veya aktüatörlü. Aktüatörlü versiyon MOV veya SOV ile birlikte çizilir.', igsas:'Amonyak ve nitrik asit hat izolasyonunda sıkça tercih edilir. Hızlı izolasyon gerektiğinde ideal.', related:['gateValve','butterfly','MOV'], svgFn:'ballValve'},
+  {id:'Kelebek Valf', cat:'valf', nametr:'Kelebek Valf', nameen:'Butterfly Valve', desc:'Disk dönerek akışı kısma veya kesme valfi. Büyük çaplı hatlarda ekonomik. Disk prosese maruz kalır.', format:'Manuel veya aktüatörlü. Korozif ortamlar için PTFE kaplı disk seçilir.', igsas:'Büyük çaplı hava ve soğutma suyu hatlarında yaygın. Fan by-pass hatlarında kullanılır.', related:['ballValve','gateValve'], svgFn:'butterflyValve'},
+  {id:'Çek Valf', cat:'valf', nametr:'Çek Valf (Tek Yönlü)', nameen:'Check Valve (Non-Return)', desc:'Akışın sadece bir yönde geçişine izin verir. Ters akışı mekanik olarak önler. HAZOP No.3 senaryosunun temel koruması.', format:'Ok yönü akış yönünü gösterir. P&ID\'de yön önemli — ters çizilmişse çalışmaz.', igsas:'Amonyak hattı ile nitrik asit hattı kesişiminde zorunlu. Periyodik test prosedürü oluşturulmalı.', related:['gateValve','HAZOP','ESD'], svgFn:'checkValve'},
+  {id:'Kontrol Valfi', cat:'valf', nametr:'Kontrol Valfi', nameen:'Control Valve', desc:'DCS veya kontrolörden gelen 4–20 mA veya dijital sinyal ile açıklığını ayarlayan valf. FCV, PCV, TCV, LCV olarak adlandırılır.', format:'Valf gövdesi (üçgen) + aktüatör (daire=pnömatik, dikdörtgen=elektrik). Fail pozisyonu belirtilir.', igsas:'Hava kesilmesinde fail-close (FC) veya fail-open (FO) tasarımı proses güvenliği açısından kritik seçim.', related:['FCV','PCV','TCV','LCV','SOV'], svgFn:'controlValve'},
+  {id:'PSV/PRV', cat:'valf', nametr:'Basınç Tahliye Valfi', nameen:'Pressure Safety/Relief Valve', desc:'Pasif güvenlik cihazı. Yay kuvvetiyle ayarlanmış açılma basıncında otomatik devreye girer, aşırı basıncı tahliye eder. Kapanır ve yeniden kullanılabilir.', format:'Set basıncı nameplate\'e yazılır. Çıkış hattı kapalı sistem (flare) veya atmosfer olabilir.', igsas:'BEKRA kapsamında periyodik test zorunlu. Test tarihi, set basıncı ve test sonucu kayıt altına alınmalı. Çıkışı flare hattına bağlı.', related:['RD','PAHH','PSH','flare'], svgFn:'prv'},
+  {id:'MOV (valf)', cat:'valf', nametr:'Motor Tahrikli Valf', nameen:'Motor Operated Valve', desc:'Elektrik motoru ile tahrik edilen izolasyon valfi. Uzaktan veya DCS\'ten kumanda edilir. Açık/kapalı geri bildirim verir.', format:'Gövde (valf tipi) + M harfi veya motor sembolü. ZSH: tam açık, ZSL: tam kapalı pozisyon şalteri.', igsas:'ESD mantığında otomatik kapatma. Yüksek güvenilirlik gereksinimi — arıza geçmişi kritik.', related:['SOV','ZSH','ZSL','ESD'], svgFn:'movValve'},
+  {id:'İğne Valf', cat:'valf', nametr:'İğne Valf', nameen:'Needle Valve', desc:'Konik iğne ile hassas kısma yapan küçük çaplı valf. Düşük debi kontrolü, yüksek basınç dayanımı. Keskin kısmada tercih edilir.', format:'P&ID\'de gate valf gövdesi + sivri aktüatör sembolü ile gösterilir.', igsas:'Enstrüman izolasyonunda, örnekleme noktalarında (sampling) ve analiz hatlarında kullanılır. Amonyak örnekleme hatları.', related:['Sürgülü Valf','Glob Valf','PSV'], svgFn:'needleValve'},
+  {id:'Diyafram Valf', cat:'valf', nametr:'Diyafram Valf', nameen:'Diaphragm Valve', desc:'Esnek diyafram ile akışı kesen valf. Çıkıntısız iç yapısı sayesinde korozif, viskoz veya kirli akışkanlar için idealdir. Temizleme (CIP) hatlarında çok kullanılır.', format:'P&ID\'de gate valf gövdesi + dikdörtgen diyafram kutusu ile gösterilir.', igsas:'Nitrik asit gibi korozif akışkan hatlarında tercih edilir. Lastik veya PTFE diyafram seçimi kimyasal uyumluluğa göre yapılır.', related:['Glob Valf','Küresel Valf','FCV'], svgFn:'diaphragmValve'},
+  {id:'Açı Valfi', cat:'valf', nametr:'Açı Valfi', nameen:'Angle Valve', desc:'Giriş ve çıkış açısı 90° olan valf. Boru dirsek + valf ihtiyacını tek ekipmanda karşılar. Buhar ve kondensat hatlarında yaygın.', format:'P&ID\'de L-şeklinde boru + valf gövdesi ile gösterilir. İzolasyon veya kontrol versiyonu olabilir.', igsas:'Buhar tuzakları (steam trap) yakınında, yüksek sıcaklık-basınç hatlarında kondensatın drene edildiği noktalarda kullanılır.', related:['Glob Valf','Sürgülü Valf'], svgFn:'angleValve'},
+  {id:'3 Yollu Valf', cat:'valf', nametr:'3 Yollu Valf', nameen:'3-Way Valve', desc:'Üç bağlantı noktası olan valf. A→C veya B→C yönünde akışı yönlendirir. Bypass hattı, karıştırma veya dağıtma uygulamalarında kullanılır.', format:'P&ID\'de T-şeklinde sembol ile gösterilir. L-port veya T-port konfigürasyonu belirtilir.', igsas:'Sıcak/soğuk akım karıştırma (blending), alternatif besleme hattı seçimi, ısı değiştirici bypass kontrolünde kullanılır.', related:['FCV','TCV','Küresel Valf'], svgFn:'threeWayValve'},
+  {id:'Şamandıralı Valf', cat:'valf', nametr:'Şamandıralı Valf', nameen:'Float Operated Valve', desc:'Tank seviyesine göre otomatik açılıp kapanan pasif kontrol valfi. Şamandıra yukarı çıkınca valf kapanır. Enerji gerektirmez.', format:'P&ID\'de valf gövdesi + yatay kol + şamandıra (daire) sembolü ile gösterilir.', igsas:'Yardımcı su tankları, soğutma suyu havuzları, kondensat tankları gibi basit seviye kontrolü gereken yerlerde.', related:['LT','LIC','LAH','LSH'], svgFn:'floatValve'},
+  {id:'Tıkaç Valf', cat:'valf', nametr:'Tıkaç Valf (Plug Valve)', nameen:'Plug Valve', desc:'Silindirik veya konik tıkaç ile akışı kesen çeyrek tur valf. Ball valve\'e benzer ama daha sağlam gövde yapısı. Yangına dayanıklı (fire-safe) tasarımda üretilir.', format:'P&ID\'de dörtgen veya dörtgen gövde + dönen tıkaç sembolü ile gösterilir.', igsas:'Yangın güvenliği gerektiren hidrokarbon ve kimyasal hatlarda tercih edilir. Amonyak ana hat izolasyonunda fire-safe gereksinimi.', related:['Küresel Valf','Sürgülü Valf','MOV'], svgFn:'plugValve'},
+  {id:'Manuel İzolasyon', cat:'valf', nametr:'Manuel İzolasyon Sembolü', nameen:'Manual Isolation', desc:'Genel manuel operasyonlu izolasyon noktası. Belirli bir valf tipi belirtilmediğinde P&ID\'de kullanılan basitleştirilmiş sembol.', format:'T-şeklinde sembol: yatay proses hattı üzerine dik çizgi + yatay tutamaç. Tip belirtilmez.', igsas:'Özellikle eski P&ID\'lerde veya concept aşamasında detay verilmeden gösterilen izolasyon noktaları.', related:['Sürgülü Valf','Küresel Valf','Glob Valf'], svgFn:'manualIsolation'},
+  {id:'Redüktör Valf', cat:'valf', nametr:'Redüktör / Basınç Düşürücü Valf', nameen:'Pressure Reducing Valve', desc:'Yüksek giriş basıncını belirli bir set değerine düşüren kendinden ayarlı pasif kontrol valfi. Downstream basıncı sabit tutar.', format:'P&ID\'de asimetrik gate valf sembolü + set noktası notu. PRV ile karıştırılmamalı — PRV emniyet, bu kontrol cihazı.', igsas:'Enstrüman hava istasyonları, utilite buhar dağıtımı, soğutma suyu basınç düşürme noktalarında.', related:['PSV','PIC','PCV','PAH'], svgFn:'reducingValve'},
+  {id:'Yay Yüklü Emniyet Valfi', cat:'valf', nametr:'Yay Yüklü Emniyet Valfi', nameen:'Spring Loaded Safety Relief Valve', desc:'PSV/PRV\'nin detaylı versiyonu. Yay kuvveti ile set basıncı ayarlanır. Giriş tarafı yüksek basınçta tetiklenir, çıkış flare/atmosfere bağlanır. Kapandıktan sonra tekrar kullanılabilir.', format:'Yukarı bakan üçgen (valf gövdesi) + yay sarmalı sembolü + çıkış hattı.', igsas:'Üre reaktörü, amonyak separatörleri, yüksek basınçlı kaplar. Set basıncı nameplate\'de, test tarihi kayıtlarda olmalı.', related:['PSV','PAHH','PSH','RD'], svgFn:'springReliefValve'},
+
+  // ─── EKİPMAN ───
+  {id:'Santrifüj Pompa', cat:'ekip', nametr:'Santrifüj Pompa', nameen:'Centrifugal Pump', desc:'Dönen çark ile sıvıya hız kazandırarak basınç üreten pompa. En yaygın pompa tipi. Yüksek debi, düşük-orta basınç.', format:'P-101 veya C-101 şeklinde etiketlenir. Yedek varsa A/B ilavesi: P-101A, P-101B', igsas:'Amonyak besleme pompaları, üre çözeltisi pompaları, soğutma suyu pompaları. VibXpert ile periyodik vibrasyon ölçümü.', related:['FT','FIC','FAL','MOV','VT'], svgFn:'pump'},
+  {id:'Kompresör', cat:'ekip', nametr:'Kompresör', nameen:'Compressor', desc:'Gazı sıkıştırarak basıncını artıran döner ekipman. Santrifüj veya pozitif deplasmanli olabilir. Amonyak sentezi için kritik.', format:'C-101 veya K-101 şeklinde etiketlenir.', igsas:'Amonyak sentez gazı kompresörü, enstrüman havası kompresörü. Titreşim, yağ basıncı, sıcaklık izleme kritik.', related:['ST','PAH','TAH','VT','PAHH'], svgFn:'compressor'},
+  {id:'Isı Değiştirici', cat:'ekip', nametr:'Isı Değiştirici', nameen:'Heat Exchanger', desc:'İki akım arasında ısı transferi sağlayan statik ekipman. Borulu-kabuklu, plaka, sarmal tipleri yaygın.', format:'E-101 veya HE-101 şeklinde etiketlenir. Sıcak akım genellikle kabuk tarafında.', igsas:'Amonyak soğutucuları, üre çözeltisi ısıtıcıları. Kirlenmesi (fouling) verimini düşürür — ΔT veya ΔP ile izleme.', related:['TT','FT','TIC'], svgFn:'heatEx'},
+  {id:'Basınçlı Kap', cat:'ekip', nametr:'Basınçlı Kap / Vessel', nameen:'Pressure Vessel', desc:'Basınç altında sıvı veya gaz tutan statik ekipman. PED direktifi kapsamında tasarım ve test zorunlu.', format:'V-101 veya D-101 şeklinde etiketlenir. MAWP (maksimum çalışma basıncı) nameplate\'e yazılır.', igsas:'Amonyak separatörleri, flash tankları. PSV ve PAHH koruması zorunlu. BEKRA kapsamında.', related:['PSV','PAHH','LT','PT'], svgFn:'vessel'},
+  {id:'Depo Tankı', cat:'ekip', nametr:'Depo Tankı', nameen:'Storage Tank', desc:'Büyük hacimli, atmosferik veya düşük basınçlı sıvı depolama tankı. Çatı tipi: sabit, yüzer veya konik.', format:'TK-101 veya T-101 şeklinde etiketlenir.', igsas:'Amonyak depo tankları T-101 vb. LAHH koruması kritik. BEKRA Üst Seviye sınırını belirleyen başlıca kaynak.', related:['LT','LAHH','LAH','PSV','overflow'], svgFn:'tank'},
+  {id:'Fan / Blower', cat:'ekip', nametr:'Fan / Blower', nameen:'Fan / Blower', desc:'Hava veya gazı hareket ettiren döner ekipman. Düşük basınç farkı ile çalışır. Soğutma, havalandırma, yanma havası.', format:'F-101 veya B-101 şeklinde etiketlenir.', igsas:'Granülatör soğutma fanları, hava fırlatma fanları. Balans çalışması — VibXpert ile izleme.', related:['ST','VT','FAH','FAL','SAH'], svgFn:'fan'},
+  {id:'Filtre', cat:'ekip', nametr:'Filtre / Süzgeç', nameen:'Filter / Strainer', desc:'Katı partikülleri akışkandan ayıran statik ekipman. Kaba (Y-strainer) ve ince filtreler. Tıkanma ΔP ile izlenir.', format:'FI-101 (filtre) veya SI-101 (süzgeç). ΔP transmitteri eklenir.', igsas:'Pompa girişlerinde süzgeç, enstrüman hava hattında filtre. Tıkanma → düşük akış → FAL alarmı.', related:['FAL','ΔPT','LT'], svgFn:'filter'},
+
+  // ─── HAT TİPLERİ ───
+  {id:'Proses Hattı', cat:'hat', nametr:'Proses Hattı (Ana)', nameen:'Main Process Line', desc:'Proses akışkanını taşıyan ana boru. Kalın, sürekli çizgi ile gösterilir. Çap ve malzeme kodu ile etiketlenir.', format:'4"-CS-150# = 4 inç çap, karbon çelik, 150 pound flanş sınıfı', igsas:'Amonyak, üre çözeltisi, nitrik asit ana hatları. Malzeme seçimi kritik — korozyon uyumluluğu.', related:['instrumentLine','equalLine'], svgFn:'processLine'},
+  {id:'Enstrüman Sinyal Hattı', cat:'hat', nametr:'Enstrüman Sinyal Hattı (Elektrik)', nameen:'Instrument Signal Line (Electrical)', desc:'Transmitterden DCS\'e veya DCS\'ten aktüatöre giden elektrik sinyal hattı. Kesik çizgi ile gösterilir.', format:'Noktalı veya kesik çizgi. 4–20 mA, HART, Fieldbus protokolleri', igsas:'PT sinyali DCS\'e bu hat üzerinden taşınır. Kablo hasarı → yanlış okuma → yanlış alarm.', related:['pneumaticLine','processLine'], svgFn:'signalLine'},
+  {id:'Pnömatik Hat', cat:'hat', nametr:'Pnömatik Sinyal Hattı', nameen:'Pneumatic Signal Line', desc:'Pnömatik aktüatörleri süren 3–15 psi veya 0.2–1.0 bar basınç sinyali hattı. Enstrüman havası gerektirir.', format:'Kısa çizgi nokta deseni ile gösterilir.', igsas:'Pnömatik kontrol valflerine enstrüman havası bu hat ile gelir. İA (instrument air) basınç kaybı → fail pozisyon devreye.', related:['signalLine','SOV','FCV'], svgFn:'pneumaticLine'},
+  {id:'Elektrik Bağlantı Hattı', cat:'hat', nametr:'Elektrik Güç Hattı', nameen:'Electrical Power Line', desc:'Motor, aktüatör veya cihaza güç sağlayan elektrik hattı. Uzun-kısa-kısa kesik çizgi deseni.', format:'Motor etiketiyle referans verilir: bkz. E-101 elektrik şeması', igsas:'Pompa ve fan motorları, MOV aktüatörleri. LOTO sırasında bu hattın izolasyonu şart.', related:['LOTO','MOV'], svgFn:'electricLine'},
+  {id:'Kapiler Hat', cat:'hat', nametr:'Kapiler / Hydraulik Hat', nameen:'Capillary / Hydraulic Line', desc:'Küçük çaplı kılcal boru veya hidrolik sinyal hattı. Sık noktalı çizgi ile gösterilir.', format:'Sıcaklık transmitterlerinde kapiler sistemi, hidrolik aktüatörlerde kullanılır.', igsas:'Nadir kullanılır. Uzun mesafe sıcaklık ölçümünde termokupl yerine kapiler TT tercih edilebilir.', related:['signalLine','TT'], svgFn:'capillaryLine'},
+];
+
+let activeTab = 'hepsi';
+let activeCard = null;
+
+const svgMap = {
+  bubble_P: ()=>SVG.bubble('P'),
+  bubble_T: ()=>SVG.bubble('T'),
+  bubble_F: ()=>SVG.bubble('F'),
+  bubble_L: ()=>SVG.bubble('L'),
+  bubble_A: ()=>SVG.bubble('A'),
+  bubble_S: ()=>SVG.bubble('S'),
+  bubble_V: ()=>SVG.bubble('V'),
+  bubble_W: ()=>SVG.bubble('W'),
+  bubble_D: ()=>SVG.bubble('D'),
+  bubble_Z: ()=>SVG.bubble('Z'),
+  bubble_T2: ()=>SVG.bubble('T',true),
+  bubble_I: ()=>SVG.bubble('I',true),
+  bubble_C: ()=>SVG.bubble('C',true),
+  bubble_A2: ()=>SVG.bubble('A',true),
+  bubble_S2: ()=>SVG.bubble('S',true),
+  bubble_V2: ()=>SVG.bubble('V',true),
+  bubble_E: ()=>SVG.bubble('E',false),
+  bubble_R: ()=>SVG.bubble('R',true),
+  bubble_PT: ()=>SVG.bubble('PT',false),
+  bubble_TT: ()=>SVG.bubble('TT',false),
+  bubble_FT: ()=>SVG.bubble('FT',false),
+  bubble_LT: ()=>SVG.bubble('LT',false),
+  bubble_PIC: ()=>SVG.bubble('PIC',true),
+  bubble_FIC: ()=>SVG.bubble('FIC',true),
+  bubble_SOV: ()=>SVG.bubble('SOV',true),
+  bubble_ESD: ()=>SVG.bubbleSafety('ESD'),
+  alarm_PAH: ()=>SVG.bubbleSafety('PAH'),
+  alarm_PAHH: ()=>SVG.bubbleSafety('PAHH'),
+  alarm_FAL: ()=>SVG.bubbleSafety('FAL'),
+  alarm_FALL: ()=>SVG.bubbleSafety('FALL'),
+  alarm_TAH: ()=>SVG.bubbleSafety('TAH'),
+  alarm_TAHH: ()=>SVG.bubbleSafety('TAHH'),
+  alarm_LAH: ()=>SVG.bubbleSafety('LAH'),
+  alarm_LAHH: ()=>SVG.bubbleSafety('LAHH'),
+  alarm_PSH: ()=>SVG.bubbleSafety('PSH'),
+  gateValve: ()=>SVG.gateValve(),
+  globeValve: ()=>SVG.globeValve(),
+  ballValve: ()=>SVG.ballValve(),
+  butterflyValve: ()=>SVG.butterflyValve(),
+  checkValve: ()=>SVG.checkValve(),
+  controlValve: ()=>SVG.controlValve(),
+  prv: ()=>SVG.prv(),
+  movValve: ()=>SVG.movValve(),
+  pump: ()=>SVG.pump(),
+  compressor: ()=>SVG.compressor(),
+  heatEx: ()=>SVG.heatEx(),
+  vessel: ()=>SVG.vessel(),
+  tank: ()=>SVG.tank(),
+  fan: ()=>SVG.fan(),
+  filter: ()=>SVG.filter(),
+  processLine: ()=>SVG.processLine(),
+  signalLine: ()=>SVG.signalLine(),
+  pneumaticLine: ()=>SVG.pneumaticLine(),
+  electricLine: ()=>SVG.electricLine(),
+  capillaryLine: ()=>SVG.capillaryLine(),
+  needleValve: ()=>SVG.needleValve(),
+  diaphragmValve: ()=>SVG.diaphragmValve(),
+  angleValve: ()=>SVG.angleValve(),
+  threeWayValve: ()=>SVG.threeWayValve(),
+  floatValve: ()=>SVG.floatValve(),
+  plugValve: ()=>SVG.plugValve(),
+  manualIsolation: ()=>SVG.manualIsolation(),
+  reducingValve: ()=>SVG.reducingValve(),
+  springReliefValve: ()=>SVG.springReliefValve(),
+};
+
+const catLabel = {olcum:'Ölçüm Değişkeni',fonk:'Fonksiyon Harfi',tag:'Yaygın Tag',alarm:'Alarm & Trip',valf:'Valf',ekip:'Ekipman',hat:'Hat Tipi'};
+
+function getSymbol(d) {
+  const fn = svgMap[d.svgFn];
+  return fn ? fn() : `<div class="code-badge">${d.id.split(' ')[0]}</div>`;
+}
+
+function setTab(t) {
+  activeTab = t;
+  document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));
+  document.querySelector(`[data-tab="${t}"]`).classList.add('active');
+  render();
+}
+
+function filterAll() { render(); }
+
+function render() {
+  const q = document.getElementById('search').value.toLowerCase().trim();
+  let data = DATA;
+  if (activeTab !== 'hepsi') data = data.filter(d=>d.cat===activeTab);
+  if (q) data = data.filter(d=>
+    d.id.toLowerCase().includes(q)||
+    d.nametr.toLowerCase().includes(q)||
+    d.nameen.toLowerCase().includes(q)||
+    d.desc.toLowerCase().includes(q)||
+    (d.igsas||'').toLowerCase().includes(q)
+  );
+
+  document.getElementById('stat-pill').textContent = data.length + ' / ' + DATA.length + ' sembol';
+  document.getElementById('no-result').classList.toggle('hidden', data.length>0);
+
+  const groups = {};
+  data.forEach(d=>{ if(!groups[d.cat]) groups[d.cat]=[]; groups[d.cat].push(d); });
+
+  const order = ['olcum','fonk','tag','alarm','valf','ekip','hat'];
+  let html = '';
+  order.forEach(cat=>{
+    if (!groups[cat]) return;
+    html += `<div class="section-header">${catLabel[cat]} <span style="color:var(--text3);font-weight:400">(${groups[cat].length})</span></div>`;
+    html += '<div class="grid">';
+    groups[cat].forEach(d=>{
+      html += `<div class="card" onclick="openModal('${d.id.replace(/'/g,"\\'")}')">
+        <span class="card-cat cat-${d.cat}">${catLabel[d.cat]}</span>
+        <div class="card-symbol">${getSymbol(d)}</div>
+        <div class="card-name-tr">${d.nametr}</div>
+        <div class="card-name-en">${d.nameen}</div>
+        <div class="card-desc">${d.desc.substring(0,75)}${d.desc.length>75?'...':''}</div>
+        ${d.igsas?`<div class="card-igsas">↳ ${d.igsas.substring(0,60)}${d.igsas.length>60?'...':''}</div>`:''}
+      </div>`;
+    });
+    html += '</div>';
+  });
+  document.getElementById('grid-container').innerHTML = html;
+
+  const counts = {};
+  DATA.forEach(d=>{ counts[d.cat]=(counts[d.cat]||0)+1; });
+  ['olcum','fonk','tag','alarm','valf','ekip','hat'].forEach(c=>{
+    const el = document.getElementById('ti-'+c);
+    if(el) el.textContent = counts[c]||0;
+  });
+  document.getElementById('ti-hepsi').textContent = DATA.length;
+}
+
+function openModal(id) {
+  const d = DATA.find(x=>x.id===id);
+  if(!d) return;
+  document.getElementById('m-code').textContent = d.id.split(' ')[0];
+  document.getElementById('m-body').innerHTML = `
+    <div class="modal-symbol">${getSymbol(d)}</div>
+    <div class="info-row"><span class="info-label">Türkçe</span><span class="info-val" style="font-weight:700">${d.nametr}</span></div>
+    <div class="info-row"><span class="info-label">İngilizce</span><span class="info-val">${d.nameen}</span></div>
+    <div class="info-row"><span class="info-label">Kategori</span><span class="info-val"><span class="card-cat cat-${d.cat}" style="display:inline-block">${catLabel[d.cat]}</span></span></div>
+    <div class="divider"></div>
+    <div class="info-row"><span class="info-label">Açıklama</span><span class="info-val">${d.desc}</span></div>
+    <div class="info-row"><span class="info-label">Kullanım</span><span class="info-val accent">${d.format}</span></div>
+    <div class="divider"></div>
+    <div class="info-row"><span class="info-label">İGSAŞ Örneği</span><span class="info-val teal">${d.igsas||'—'}</span></div>
+    <div class="divider"></div>
+    <div class="info-row"><span class="info-label">İlgili Kodlar</span><div style="flex:1">
+      <div class="related-tags">${(d.related||[]).map(r=>`<span class="rel-tag" onclick="searchFor('${r}')">${r}</span>`).join('')}</div>
+    </div></div>
+  `;
+  document.getElementById('overlay').classList.add('open');
+}
+
+function closeModal() { document.getElementById('overlay').classList.remove('open'); }
+
+function searchFor(code) {
+  closeModal();
+  document.getElementById('search').value = code;
+  activeTab = 'hepsi';
+  document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));
+  document.querySelector('[data-tab="hepsi"]').classList.add('active');
+  render();
+  toast(`"${code}" aranıyor`);
+}
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2000);
+}
+
+document.getElementById('overlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+render();
+</script>
+</body>
+</html>
